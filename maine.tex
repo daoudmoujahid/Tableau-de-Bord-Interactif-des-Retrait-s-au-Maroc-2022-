@@ -1,0 +1,247 @@
+```latex
+\documentclass[12pt,a4paper]{article}
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{setspace}
+
+\geometry{left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm}
+
+\titleformat{\section}
+{\normalfont\Large\bfseries}
+{\thesection}{1em}{}
+
+\titleformat{\subsection}
+{\normalfont\large\bfseries}
+{\thesubsection}{1em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+\begin{document}
+
+\begin{center}
+{\Huge \textbf{RAPPORT DE PROJET : Visualisation Interactive des Retraités au Maroc (2022)}}
+\vspace{1cm}
+\author{ABDELKARIM TOUGHZA}
+\end{center}
+
+\section*{1. Introduction}
+
+L'analyse de la répartition des retraités par région constitue un enjeu majeur pour comprendre la dynamique démographique et socio-économique d'un pays. Au Maroc, où les transformations sociales et économiques affectent profondément la structure de la population active et retraitée, disposer d'une vision claire et précise de la distribution régionale des retraités est essentiel. Dans ce projet, nous nous intéressons à la répartition des retraités par région pour l'année 2022, à partir de données officielles nettoyées et structurées. Le but est de visualiser, analyser et comparer les différents indicateurs afin de mieux saisir les disparités territoriales et les tendances démographiques.
+
+L'objectif principal est double : comprendre la géographie du vieillissement au Maroc en identifiant les régions les plus fortement peuplées en seniors, les zones où la part des retraités est plus faible, les tendances socio-économiques liées à l'emploi et à la retraite, ainsi que les dynamiques territoriales (urbaines vs rurales) ; et offrir des visualisations interactives pour une interprétation intuitive grâce à l'utilisation de D3.js, avec une carte interactive du Maroc, un graphique à barres et un graphique en secteurs (camembert). Ces outils permettent de naviguer facilement entre les régions, d'obtenir des informations rapidement, de comparer visuellement les données entre hommes et femmes, et de comprendre l'impact démographique d'une région sélectionnée.
+
+L'analyse de la répartition des retraités selon les régions du Maroc permet de répondre à plusieurs questions essentielles : quelles régions concentrent le plus grand nombre de retraités ; ces concentrations sont-elles corrélées à la densité de population, à l'activité économique, ou aux infrastructures ; comment se répartissent les retraités hommes et femmes à travers le territoire ; y a-t-il des régions particulièrement vieillissantes ; et quelles implications pour les politiques publiques (santé, transport, aménagement). À travers ces questions, ce projet contribue à une meilleure compréhension de la transition démographique au Maroc.
+
+\subsubsection*{Objectifs du projet}
+
+L'objectif général est de créer un outil interactif permettant de visualiser et comparer la répartition des retraités à travers les 12 régions du Maroc. Les objectifs spécifiques incluent : nettoyer et structurer le dataset afin de garantir sa qualité ; concevoir une interface claire permettant l'exploration régionale ; mettre en place une carte interactive avec D3.js ; générer deux visualisations complémentaires (graphique à barres et camembert) ; et faciliter l'analyse détaillée de chaque région grâce à l'interactivité.
+
+Cette analyse s'adresse à un public varié incluant administrations et décideurs publics pour la planification des politiques de santé pour les seniors et la prévision des besoins sociaux ; économistes et démographes pour l'étude de la transition démographique et l'analyse des structures socio-professionnelles ; secteur privé et marketing territorial pour le ciblage de la population senior ; chercheurs, étudiants et institutions académiques pour les études de cas en data science ; et data journalists pour la création d'articles interactifs. Les enjeux du projet incluent la mise en évidence des disparités régionales, l'anticipation de l'évolution de la structure démographique, la compréhension de l'impact des migrations internes, et le renforcement des capacités de prise de décision basée sur les données.
+
+\section*{2. Description du Dataset}
+
+Le dataset utilisé dans ce projet est issu du fichier \texttt{retraites\_regions\_clean.csv}, un fichier propre et structuré contenant les données nécessaires à l'analyse de la répartition des retraités au Maroc par région.
+
+\subsubsection*{2.1. Structure du dataset}
+
+Le tableau ci-dessous présente les colonnes principales du dataset :
+
+\begin{center}
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Colonne} & \textbf{Description} \\
+\hline
+Region & Nom de la région du Maroc \\
+\hline
+Total\_Retraites & Nombre total de retraités dans la région \\
+\hline
+Hommes & Nombre de retraités hommes \\
+\hline
+Femmes & Nombre de retraités femmes \\
+\hline
+\end{tabular}
+\end{center}
+
+Chaque ligne du fichier correspond à l'une des 12 régions administratives du Maroc. Les données sont enregistrées sous format numérique après un nettoyage complet, garantissant leur bonne utilisation dans les visualisations D3.js.
+
+\subsubsection*{2.2. Origine des données}
+
+Les données initiales proviennent d'un document officiel contenant des statistiques sur la répartition des retraités marocains par région pour l'année 2022. Les informations ont été extraites, puis transformées afin d'être utilisables dans une application web. Les travaux effectués sur les données source incluent : la séparation des colonnes, l'harmonisation des noms des régions, la correction des valeurs erronées ou inconsistantes, et l'export final en fichier CSV propre. Le fichier final \texttt{retraites\_regions\_clean.csv} est donc une version lisible, fiable et directement exploitable dans un projet de visualisation.
+
+\subsubsection*{2.3. Objectif analytique}
+
+Le dataset permet de répondre à plusieurs objectifs d'analyse : identifier les régions ayant le plus grand nombre de retraités en observant les zones les plus et les moins peuplées en retraités ; comparer la répartition hommes/femmes en analysant l'équilibre démographique entre hommes et femmes dans chaque région ; et visualiser les disparités régionales en créant des visualisations interactives permettant d'interpréter facilement les données (carte, bar chart, pie chart).
+
+\section*{3. Méthodologie \& Démarche de Travail}
+
+Cette section présente l'ensemble des étapes suivies pour concevoir, structurer, nettoyer et visualiser les données sur les retraités au Maroc. Elle décrit la démarche technique adoptée, les outils utilisés ainsi que les choix de conception réalisés.
+
+\subsubsection*{3.1. Préparation des données (Data Cleaning \& Structuration)}
+
+La première étape du projet a consisté à préparer les données brutes pour les rendre exploitables dans les visualisations. Cette phase est essentielle, car la qualité des visualisations dépend directement de la qualité du dataset.
+
+Les étapes réalisées incluent : le chargement du fichier CSV d'origine contenant la répartition des retraités par région pour l'année 2022 avec différents formats d'écriture et parfois des valeurs non homogènes ; la vérification de cohérence du dataset pour identifier les lignes incomplètes, les erreurs de typographie dans les noms des régions, et les formats numériques incohérents (valeurs stockées en texte) ; le nettoyage des colonnes avec opérations de suppression des caractères spéciaux, d'harmonisation des noms des régions, de conversion des valeurs numériques (string → integer), et de recalcul des totaux si nécessaire pour vérifier la cohérence ; et l'export final après nettoyage avec enregistrement des données sous le fichier \texttt{retraites\_regions\_clean.csv} utilisé dans toutes les visualisations créées avec D3.js.
+
+\subsubsection*{3.2. Création de la carte du Maroc (Cartographie via D3 + TopoJSON)}
+
+La deuxième étape a consisté à intégrer une carte détaillée du Maroc afin de représenter spatialement les données. L'approche technique comprend : l'utilisation d'un fichier TopoJSON des régions du Maroc, format plus léger et plus performant que le GeoJSON permettant d'optimiser le temps de chargement, la taille des données et le rendu graphique ; l'application de la projection géographique \texttt{d3.geoMercator()} adaptée pour les cartes nationales avec affichage simple et rendu proportionnel sans déformation excessive ; l'ajustement automatique avec \texttt{fitSize} pour adapter parfaitement la carte à l'espace disponible dans le SVG en centrant automatiquement la carte, gérant les marges, évitant toute déformation et maintenant une bonne lisibilité sur tous les écrans ; et le dessin de la carte via le path generator créé avec \texttt{d3.geoPath().projection(projection)} où chaque région est dessinée comme un \texttt{<path>} SVG.
+
+\subsubsection*{3.3. Intégration avancée de D3.js}
+
+D3.js est l'outil central du projet avec des fonctionnalités étendues à l'ensemble des interactions et graphiques. Les fonctionnalités principales utilisées incluent : le dessin de la carte permettant de lire les données TopoJSON, convertir les objets géométriques en chemins SVG et fournir un rendu vectorisé propre ; la mise en place des interactions avec réaction de la carte aux actions utilisateur via \texttt{mouseover} (coloration temporaire et affichage d'un tooltip), \texttt{mouseout} (retour à la coloration normale) et \texttt{click} (sélection d'une région avec mise à jour automatique des graphiques et surbrillance) ; la mise à jour dynamique des visuels avec extraction des valeurs du CSV et redessin des graphiques lors de la sélection d'une région ; l'intégration de transitions et animations incluant fade-in (opacité progressive), scale (agrandissement dynamique), elastic easing sur certains éléments et transitions séquencées pour le pie chart rendant les visualisations plus intuitives ; et l'utilisation de TopoJSON pour charger la carte, réduire la taille des données géographiques, améliorer les performances et relier les noms des régions du fichier géométrique avec le dataset CSV via un mapping arabe → français.
+
+\section*{4. Analyse des Résultats \& Interprétation}
+
+Cette section présente l'interprétation des visualisations produites à l'aide de D3.js. Elle met en évidence les tendances régionales, les différences démographiques entre hommes et femmes retraités, et la répartition proportionnelle par région.
+
+\subsubsection*{4.A. Analyse Géographique – Carte Interactive}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{casa.PNG}
+\caption{Visualisation interactive de la région Casablanca-Settat montrant 72,000 retraités au total avec une répartition de 63.4\% hommes et 36.6\% femmes}
+\label{fig:casa}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{rabat.PNG}
+\caption{Visualisation interactive de la région Rabat-Salé-Kénitra montrant 86,321 retraités au total avec une répartition de 62.8\% hommes et 37.2\% femmes}
+\label{fig:rabat}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{laayoun.PNG}
+\caption{Visualisation interactive de la région Laâyoune-Sakia El Hamra montrant 1,725 retraités au total avec une répartition de 78.6\% hommes et 21.4\% femmes}
+\label{fig:laayoun}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{dakhla.PNG}
+\caption{Visualisation interactive de la région Dakhla-Oued Ed Dahab montrant 361 retraités au total, confirmant la faible densité de retraités dans les régions du Sud}
+\label{fig:dakhla}
+\end{figure}
+
+La carte du Maroc, enrichie des données régionales, offre une vision synthétique de la répartition géographique des retraités. L'analyse montre que les régions se distinguent nettement en termes de volume. Les régions ayant le plus grand nombre de retraités sont les régions fortement urbanisées et à forte concentration démographique, notamment Casablanca-Settat (Figure \ref{fig:casa}), Rabat-Salé-Kénitra (Figure \ref{fig:rabat}) et Marrakech-Safi. Ces régions cumulent une population active historiquement élevée, une forte présence d'entreprises et d'administrations, et un tissu économique dense, ce qui se traduit mécaniquement par un nombre important de retraités.
+
+À l'opposé, les régions ayant le moins de retraités sont les régions du Sud et celles à faible densité, incluant Dakhla-Oued Ed-Dahab (Figure \ref{fig:dakhla}), Guelmim-Oued Noun et Laâyoune-Sakia El Hamra (Figure \ref{fig:laayoun}). Ces zones combinent une population totale plus faible, moins d'activités industrielles et un tissu administratif moins dense. On observe une corrélation notable entre la taille de la population et le nombre de retraités : les grandes métropoles comptent plus de salariés dans le passé donc plus de retraités aujourd'hui, tandis que les régions rurales ou semi-désertiques présentent des effectifs plus faibles.
+
+Certaines régions affichent des profils atypiques : les régions touristiques comme Souss-Massa présentent un niveau intermédiaire, influencé par des emplois saisonniers et par l'installation de retraités venant d'autres régions. Les régions fortement rurales présentent une sous-représentation des femmes retraitées, liée à des trajectoires d'activité historiquement inégales.
+
+\subsubsection*{4.B. Analyse Démographique – Graphique à Barres}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{sale.PNG}
+\caption{Graphique à barres de la région Rabat-Salé-Kénitra montrant 86,000 retraités au total avec 54,219 hommes et 32,112 femmes}
+\label{fig:sale_bar}
+\end{figure}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{guelmim.png}
+\caption{Graphique à barres de la région Guelmim-Oued Noun illustrant la répartition hommes/femmes caractéristique des régions du Sud}
+\label{fig:guelmim_bar}
+\end{figure}
+
+Le bar chart, qui compare les effectifs Hommes vs Femmes dans chaque région, révèle plusieurs tendances significatives. Dans la plupart des régions, on observe une majorité d'hommes retraités, reflet d'un accès inégal au marché du travail dans les générations passées, avec un écart parfois très important dans les régions rurales ou semi-rurales.
+
+Certaines régions urbaines montrent une tendance vers un plus grand équilibre hommes/femmes, notamment Casablanca-Settat, Rabat-Salé-Kénitra (Figure \ref{fig:sale_bar}) et Tanger-Tétouan-Al Hoceima. Ces régions se caractérisent par un taux d'activité féminine plus élevé dans les dernières décennies et une présence accrue de secteurs administratifs ou tertiaires qui ont employé plus de femmes. À l'inverse, les écarts les plus marqués se trouvent souvent dans Draâ-Tafilalet, Beni Mellal-Khénifra et Guelmim-Oued Noun (Figure \ref{fig:guelmim_bar}), expliqués par des secteurs d'emploi historiquement masculins (agriculture, construction) et un faible accès des femmes au marché du travail formel.
+
+Les tendances générales montrent que les régions rurales présentent moins de femmes retraitées, conséquence directe du faible taux d'activité féminine passé, tandis que les régions urbaines montrent une convergence progressive, indiquant une amélioration de l'accès des femmes au salariat au fil du temps.
+
+\subsubsection*{4.C. Analyse des Proportions – Diagramme Circulaire (Pie Chart)}
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.6\textwidth]{kenitra.PNG}
+\caption{Diagramme circulaire de la région Rabat-Salé-Kénitra montrant une répartition de 62.8\% hommes et 37.2\% femmes sur un total de 86,321 retraités}
+\label{fig:kenitra_pie}
+\end{figure}
+
+Le diagramme circulaire permet une lecture directe de la proportion Hommes/Femmes dans la population retraitée sélectionnée. De manière générale, les hommes représentent la part la plus importante (souvent > 60 \%), mais cette proportion varie selon les régions. Le pie chart met en évidence les régions équilibrées comme Casablanca-Settat et Rabat-Salé-Kénitra (Figure \ref{fig:kenitra_pie}) avec environ 55–45 ou 60–40, preuve d'une meilleure intégration professionnelle des femmes, contrastant avec les régions déséquilibrées des zones rurales et sahariennes où les proportions atteignent parfois 70–30 ou plus, reflétant de faibles taux d'emploi féminin historiquement.
+
+Le graphique montre clairement une présence beaucoup plus faible de femmes âgées issues de l'emploi déclaré dans certaines régions, un déséquilibre structurel entre régions urbaines et rurales, et une tendance évolutive vers une meilleure parité dans les zones les plus développées. Ce graphique complète les autres visualisations en montrant les proportions plutôt que les volumes, permettant une lecture immédiate des écarts même minimes, et facilitant l'analyse des régions lorsque l'utilisateur clique sur la carte.
+
+\subsubsection*{Résumé de la Partie 4}
+
+Cette analyse des résultats montre clairement que la répartition des retraités dépend fortement des dynamiques démographiques et économiques des régions, que les hommes restent majoritaires avec une évolution positive dans les régions urbaines, et que les proportions hommes/femmes révèlent des déséquilibres structuraux marqués dans les zones rurales.
+
+\section*{5. Discussion \& Insights Marketing / Stratégiques}
+
+Cette section met en perspective les résultats obtenus afin d'identifier des opportunités stratégiques, politiques et économiques. L'objectif est de transformer les visualisations en informations exploitables pour la prise de décision.
+
+\subsubsection*{5.1. Insights socio-économiques}
+
+La concentration des retraités dans les régions urbaines telles que Casablanca-Settat, Rabat-Salé-Kénitra et Marrakech-Safi traduit une forte centralisation historique de l'emploi, une urbanisation plus développée et une accessibilité aux services publics plus grande. L'implication stratégique nécessite que ces régions renforcent leurs infrastructures de santé, sécurité sociale et services d'accompagnement pour personnes âgées. À l'inverse, le faible nombre de retraités dans les régions rurales et sahariennes comme Dakhla-Oued Ed-Dahab et Guelmim-Oued Noun reflète une population totale plus faible, une moindre activité salariale déclarée et une migration professionnelle vers les grandes villes, impliquant la mise en place de programmes d'incitation pour améliorer l'accès aux services sociaux dans ces zones sous-desservies.
+
+\subsubsection*{5.2. Insights Marketing}
+
+Les opportunités pour les assurances et organismes de retraite incluent l'adaptation des offres selon la densité régionale des retraités, le ciblage des régions urbaines pour des produits spécialisés (complémentaires santé, assistance), et le développement de stratégies différenciées selon les régions. La segmentation marketing urbaine vs rurale révèle un fort potentiel dans les zones urbaines pour des services avancés (mutuelles, soins spécialisés) tandis que les zones rurales nécessitent des produits plus accessibles adaptés à des revenus plus faibles. Les prévisions démographiques et la planification indiquent un besoin croissant en infrastructures médicales, une augmentation future des prestations sociales et une demande en transport adapté et centres d'accueil. L'amélioration de la distribution des infrastructures sociales permet d'identifier les zones où les besoins sont les plus pressants pour les hôpitaux gériatriques, centres de jour, structures de consultation sociale et services mobiles.
+
+\subsubsection*{5.3. Insights stratégiques globaux}
+
+Les résultats guident plusieurs politiques publiques incluant le renforcement des politiques de prévention santé dans les régions les plus denses, l'amélioration des mécanismes de retraite dans les régions où les femmes sont sous-représentées, et l'anticipation des migrations interrégionales d'ici 2030–2040.
+
+\section*{6. Domaines d'Application du Projet}
+
+Ce projet dispose d'un fort potentiel d'utilisation dans divers secteurs : les institutions publiques pour l'analyse démographique territoriale et la préparation de politiques sociales ; le Ministère de la Solidarité et le Ministère de la Retraite pour la planification des pensions et l'identification des régions prioritaires en services sociaux ; les offices statistiques pour l'enrichissement de tableaux régionaux et la production de rapports annuels ; l'aménagement et planification territoriale pour planifier les infrastructures médicales et orienter les investissements sociaux ; les assurances et mutuelles pour le ciblage par région et la création de produits santé adaptés aux seniors ; les études marketing pour l'exploitation des cartes de concentration des retraités et du pouvoir d'achat estimé par région ; les projets universitaires comme outils pédagogiques pour la géographie, l'économie régionale, la démographie et la data visualisation ; et le data journalism pour accompagner des articles et expliquer des dynamiques démographiques.
+
+\section*{7. Limitations du Projet}
+
+Comme tout projet d'analyse, celui-ci comporte plusieurs limites à prendre en compte lors de l'interprétation des résultats.
+
+\subsubsection*{7.1. Limites des données}
+
+Les données sont limitées à une seule année (2022), rendant impossible la détermination de tendances temporelles ou la mesure de l'évolution. L'absence de données d'âge détaillé empêche la segmentation des retraités par tranche d'âge (jeunes retraités 55–65 ans, retraités âgés +70 ans), limitant l'analyse fine des besoins de santé et services. L'absence de classification socio-professionnelle rend impossible la distinction entre cadres, ouvriers, salariés privés et fonctionnaires, ce qui aurait permis une analyse économique plus riche.
+
+\subsubsection*{7.2. Limites techniques}
+
+Les données géographiques sont basées sur un shapefile général du Maroc avec certaines limites régionales approximées. Le système de correspondances CSV–TopoJSON est sensible aux variations orthographiques des noms de régions, pouvant empêcher l'affichage correct. Les visualisations non comparatives entre régions obligent l'utilisateur à cliquer sur chaque région pour voir ses valeurs, nécessitant une visualisation supplémentaire pour une comparaison globale.
+
+\subsubsection*{7.3. Limites méthodologiques}
+
+L'approche statique sans séries temporelles rend l'analyse descriptive et non projective. Les hypothèses explicatives interprètent les résultats (migration, urbanisation) sans disposer de données directement confirmatrices, limitant la validation scientifique des conclusions.
+
+\section*{8. Conclusion}
+
+Ce projet avait pour objectif de visualiser et analyser la répartition des retraités au Maroc selon les régions, en mettant en évidence la proportion d'hommes et de femmes ainsi que les disparités géographiques. Les visualisations interactives réalisées avec D3.js ont permis d'explorer les données de manière intuitive, dynamique et accessible. Les principaux résultats montrent une forte concentration des retraités dans les grandes régions urbaines telles que Casablanca-Settat ou Rabat-Salé-Kénitra, reflétant l'histoire socio-économique du pays et la distribution de l'activité professionnelle. À l'inverse, certaines régions du Sud et zones rurales présentent un nombre plus faible de retraités, conséquence d'une démographie plus limitée et d'un tissu économique moins dense.
+
+La comparaison hommes/femmes révèle également une domination masculine dans la majorité des régions, ce qui s'explique par des différences d'accès au marché du travail dans les décennies précédentes. Les visualisations, et notamment le graphique camembert, mettent ces déséquilibres en évidence. Ce projet démontre la puissance de D3.js, qui s'est avéré être un outil très efficace pour créer une visualisation interactive, claire et pédagogique. Grâce à l'interactivité (survol, clic, légende dynamique), les utilisateurs peuvent obtenir une compréhension approfondie des données en quelques secondes. Enfin, cette étude ouvre plusieurs pistes d'amélioration, notamment l'enrichissement des données et l'ajout d'analyses plus avancées pour aller plus loin dans l'exploration démographique.
+
+\section*{9. Perspectives / Améliorations Futures}
+
+Même si le projet est fonctionnel et informatif, plusieurs évolutions peuvent renforcer son intérêt analytique et décisionnel.
+
+\subsubsection*{9.1. Enrichissement des données}
+
+L'ajout d'une frise temporelle (séries historiques) permettrait d'analyser les évolutions du nombre de retraités par région, d'identifier des tendances (hausse, stagnation, migration) et de projeter des scénarios futurs. L'intégration de nouvelles variables telles que le revenu moyen, l'espérance de vie, le niveau d'éducation, l'état de santé et la répartition emploi public/privé permettrait de comprendre les causes des disparités régionales plutôt que seulement les constater.
+
+\subsubsection*{9.2. Approfondissement analytique}
+
+L'analyse prédictive utilisant des modèles statistiques, du machine learning simple (régression) et des projections de croissance démographique permettrait d'anticiper le nombre de retraités par région en 2030 ou 2040. La comparaison inter-régionale avancée pourrait inclure la création d'un classement dynamique, d'un histogramme comparatif national et de cartes choroplèthes colorées selon l'intensité.
+
+\subsubsection*{9.3. Améliorations visuelles et techniques}
+
+L'ajout de filtres interactifs pour le sexe (H/F), la tranche d'âge, la région et le type de pension transformerait la visualisation en véritable outil d'analyse décisionnelle. La création d'un dashboard complet utilisant D3.js (visualisation), React ou Vue.js (structure moderne, réactivité) et TailwindCSS (design élégant et responsive) permettrait de créer une interface professionnelle de niveau entreprise. L'adaptation pour les mobiles et tablettes, ainsi que l'export des graphiques (PNG, CSV) et la génération automatique de mini-rapports compléteraient ces améliorations techniques.
+
+\subsubsection*{9.4. Usage institutionnel}
+
+L'intégration dans une plateforme gouvernementale permettrait de suivre les prestations sociales, les niveaux de retraite et l'évolution de la démographie régionale. La mise en place d'un tableau de bord pour les assureurs avec indicateurs sur les zones à fort potentiel client, le vieillissement régional et la segmentation produit étendrait l'utilité opérationnelle du projet.
+
+\end{document}
+```

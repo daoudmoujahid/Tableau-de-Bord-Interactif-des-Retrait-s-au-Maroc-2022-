@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script src="https://unpkg.com/d3@5.6.0/dist/d3.min.js"></script>
+    <script src="https://unpkg.com/topojson@3.0.2/dist/topojson.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .main-layout {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
+            margin-top: 20px;
+            gap: 20px;
+        }
+
+        /* ------------------ CARTE ------------------ */
+        .map-container {
+            width: 800px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* ------------------ ZONE DES GRAPHIQUES ------------------ */
+        .charts-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 510px;
+        }
+
+        .chart-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 450px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .chart-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        /* Style des régions sur la carte */
+        .region {
+            fill: #3498db;
+            stroke: white;
+            stroke-width: 0.5;
+            opacity: 0.8;
+            cursor: pointer;
+        }
+        .region:hover { opacity: 1; }
+        .region.selected { fill: #e74c3c; opacity: 1; }
+
+        .region-label {
+            font-size: 10px;
+            text-anchor: middle;
+            pointer-events: none;
+        }
+
+        .tooltip {
+            position: absolute;
+            text-align: center;
+            padding: 8px;
+            font-size: 12px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+    </style>
+
+    <title>Répartition des retraites par région du Maroc</title>
+</head>
+<body>
+
+    <h1 style="text-align:center; margin-top:20px;">
+        Répartition des retraites par région du Maroc
+    </h1>
+    <p style="text-align:center;">Cliquez sur une région pour voir les détails</p>
+
+    <!-- ==================== LAYOUT PRINCIPAL ==================== -->
+    <div class="main-layout">
+
+        <!-- ---------- CARTE À GAUCHE ---------- -->
+        <div class="map-container">
+            <svg id="map" width="800" height="600"></svg>
+        </div>
+
+        <!-- ---------- COLONNE DE GRAPHIQUES À DROITE ---------- -->
+        <div class="charts-column">
+
+            <div class="chart-box">
+                <div class="chart-title" id="bar-chart-title">Graphique à barres</div>
+                <svg id="bar-chart" width="400" height="350"></svg>
+            </div>
+
+            <div class="chart-box">
+                <div class="chart-title" id="pie-chart-title">Graphique camembert</div>
+                <svg id="pie-chart" width="400" height="350"></svg>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JS -->
+    <script src="index.js"></script>
+
+</body>
+</html>
